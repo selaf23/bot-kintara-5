@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Kintara Automation",
+  "version": "1.0.0",
+  "description": "Automatización de tala, minería y pesca para Kintara",
+  "permissions": ["storage"],
+  "host_permissions": ["https://kintara.gg/*", "https://kintara.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kintara Automation"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://kintara.gg/*", "https://kintara.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Kintara Gold Calculator",
+  "version": "1.0",
+  "description": "Calculadora de recursos para fabricar oro",
+  "action": { "default_icon": "icon.png", "default_title": "Gold Calc" },
+  "icons": { "48": "icon.png" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://kintara.com/*", "https://kintara.gg/*"],
+  "content_scripts": [{
+    "matches": ["https://kintara.com/*", "https://kintara.gg/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

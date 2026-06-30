@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <h1>Kintara Automation</h1>
+      <span class="version">v1.0</span>
+    </div>
+
+    <div class="status-bar">
+      <span id="status-indicator" class="status-dot stopped"></span>
+      <span id="status-text">Detenido</span>
+      <span id="task-text" class="task-label"></span>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Habilidades</div>
+      <label class="toggle-row">
+        <span><span class="icon">⛏️</span> Minería</span>
+        <input type="checkbox" id="toggle-mining">
+        <span class="toggle-slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span><span class="icon">🪓</span> Tala</span>
+        <input type="checkbox" id="toggle-chopping">
+        <span class="toggle-slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span><span class="icon">🎣</span> Pesca</span>
+        <input type="checkbox" id="toggle-fishing">
+        <span class="toggle-slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span><span class="icon">🐎</span> Montura auto</span>
+        <input type="checkbox" id="toggle-mount">
+        <span class="toggle-slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span><span class="icon">⚔️</span> Combate</span>
+        <input type="checkbox" id="toggle-combat">
+        <span class="toggle-slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span><span class="icon">🕷️</span> Spider Boss</span>
+        <input type="checkbox" id="toggle-spider">
+        <span class="toggle-slider"></span>
+      </label>
+    <div class="section" style="max-height:400px;overflow-y:auto">
+      <div class="section-title">🎭 Apariencia (visual falsa)</div>
+      <select id="fake-mount" style="width:100%;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px;margin-bottom:3px">
+        <option value="">🐉 Sin montura</option>
+        <option value="dragon">🐉 Dragon (1.25x)</option>
+        <option value="eagle">🦅 Eagle (1.50x)</option>
+        <option value="phoenix">🔥 Molten Phoenix (1.55x)</option>
+        <option value="whale">🐋 Ballena (1.30x)</option>
+        <option value="whale_gold">🥇 Ballena Gold (1.35x)</option>
+        <option value="wolf">🐺 Lobo (1.25x)</option>
+        <option value="tiger">🐯 Tigre (1.40x)</option>
+        <option value="unicorn">🦄 Unicornio (1.45x)</option>
+        <option value="spider">🕷️ Araña (1.25x)</option>
+        <option value="venom_weaver">🕸️ Venomweaver (1.25x)</option>
+        <option value="snake">🐍 Serpiente (1.45x)</option>
+        <option value="molten_phoenix">🔥 Molten Phoenix (1.55x)</option>
+        <option value="crocodile">🐊 Cocodrilo (1.30x)</option>
+        <option value="trex">🦖 T-Rex (1.40x)</option>
+        <option value="giraffe">🦒 Jirafa (1.10x)</option>
+        <option value="mammoth">🦣 Mamut (1.10x)</option>
+        <option value="harambe">🦍 Harambe (1.40x)</option>
+        <option value="tralalero">🦈 Tralalero Tralala (1.45x)</option>
+      </select>
+      <div style="display:flex;gap:3px;margin-bottom:3px">
+        <select id="fake-hat" style="flex:1;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px">
+          <option value="0">🧢 Sin sombrero</option>
+          <option value="1">🧢 Baseball Cap</option>
+          <option value="2">🧢 Sun Hat</option>
+          <option value="3">🧢 Cowboy Hat</option>
+          <option value="4">🧢 Mohawk</option>
+          <option value="5">🧢 French Hat</option>
+          <option value="6">🧢 Buzzcut</option>
+          <option value="7">🧢 Backwards Cap</option>
+          <option value="8">🧢 Bucket Hat</option>
+          <option value="9">🧢 Top Hat</option>
+        </select>
+        <input type="color" id="fake-hatc" value="#3a3a3a" style="width:30px;height:26px;padding:0;border:1px solid #444;border-radius:4px;background:transparent">
+      </div>
+      <div style="display:flex;gap:3px;margin-bottom:3px">
+        <select id="fake-top" style="flex:1;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px">
+          <option value="0">👕 Sin camiseta</option>
+          <option value="1">👕 Wife Beater</option>
+          <option value="2">👕 T-Shirt</option>
+          <option value="3">👕 Long Sleeve</option>
+          <option value="4">👕 Hoodie</option>
+        </select>
+        <input type="color" id="fake-topc" value="#2563eb" style="width:30px;height:26px;padding:0;border:1px solid #444;border-radius:4px;background:transparent">
+      </div>
+      <div style="display:flex;gap:3px;margin-bottom:3px">
+        <select id="fake-pants" style="flex:1;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px">
+          <option value="0">👖 Sin pantalones</option>
+          <option value="1">👖 Straight Pants</option>
+          <option value="2">👖 Baggy Pants</option>
+          <option value="3">👖 Shorts</option>
+          <option value="4">👖 Cargo</option>
+        </select>
+        <input type="color" id="fake-pantsc" value="#1e3a5f" style="width:30px;height:26px;padding:0;border:1px solid #444;border-radius:4px;background:transparent">
+      </div>
+      <div style="display:flex;gap:3px;margin-bottom:3px">
+        <select id="fake-shoe" style="flex:1;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px">
+          <option value="0">👟 Sin zapatos</option>
+          <option value="1">👟 Boots</option>
+          <option value="2">👟 Shoes</option>
+        </select>
+        <input type="color" id="fake-shoec" value="#1b1b2f" style="width:30px;height:26px;padding:0;border:1px solid #444;border-radius:4px;background:transparent">
+      </div>
+      <select id="fake-aura" style="width:100%;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px;margin-bottom:3px">
+        <option value="">✨ Sin aura</option>
+        <option value="blue">🔵 Aura azul</option>
+        <option value="green">🟢 Aura verde</option>
+        <option value="gold">🟡 Aura oro</option>
+        <option value="red">🔴 Aura roja</option>
+        <option value="purple">🟣 Aura púrpura</option>
+      </select>
+      <select id="fake-cape" style="width:100%;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px;margin-bottom:3px">
+        <option value="">🧥 Sin capa</option>
+        <option value="cosmetic_purple_cape">🧥 Capa púrpura</option>
+        <option value="cosmetic_violet_cape">🧥 Capa violeta</option>
+        <option value="cosmetic_blue_cape">🧥 Capa azul</option>
+        <option value="cosmetic_green_cape">🧥 Capa verde</option>
+        <option value="cosmetic_red_cape">🧥 Capa roja</option>
+        <option value="cosmetic_white_cape">🧥 Capa blanca</option>
+        <option value="cosmetic_rainbow_cape">🌈 Capa arcoíris</option>
+      </select>
+      <select id="fake-glasses" style="width:100%;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px;margin-bottom:3px">
+        <option value="">👓 Sin gafas</option>
+        <option value="cosmetic_alon_glasses">👓 Alon Glasses</option>
+      </select>
+      <select id="fake-pet" style="width:100%;padding:4px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px">
+        <option value="">🐾 Sin mascota</option>
+        <option value="pet_magma_brute">🐾 Magma Brute</option>
+        <option value="pet_pepe">🐸 Pepe</option>
+        <option value="pet_dog">🐕 Perro</option>
+        <option value="pet_cat">🐱 Gato</option>
+        <option value="pet_tung">🐸 Tung</option>
+        <option value="pet_lmao">😂 LMAO</option>
+        <option value="pet_doge">🐕 Doge</option>
+        <option value="pet_purple_dragon">🐉 Purple Dragon</option>
+        <option value="pet_rainbow_dragon">🌈 Rainbow Dragon</option>
+        <option value="pet_phantom">👻 Phantom</option>
+        <option value="pet_pump_pill">💊 Pump Pill</option>
+        <option value="pet_nietzschean_penguin">🐧 Nietzschean Penguin</option>
+        <option value="pet_world_cup_duck">🦆 World Cup Duck</option>
+        <option value="pet_garfield">🐱 Garfield</option>
+        <option value="pet_moodeng">🦛 Moodeng</option>
+        <option value="pet_asteroid_shiba">🌑 Asteroid Shiba</option>
+      </select>
+    </div>
+      <label class="toggle-row">
+        <span><span class="icon">⚡</span> Speed</span>
+        <input type="checkbox" id="toggle-speed">
+        <span class="toggle-slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span><span class="icon">❤️</span> Anti-muerte</span>
+        <input type="checkbox" id="toggle-heal">
+        <span class="toggle-slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span><span class="icon">💪</span> Strength</span>
+        <input type="checkbox" id="toggle-strength">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Velocidad</div>
+      <div class="slider-row">
+        <span class="slider-label slow">Lento</span>
+        <input type="range" id="speed-slider" min="0.5" max="5" step="0.25" value="1">
+        <span class="slider-label fast">Rápido</span>
+        <span id="speed-value" class="speed-value">1.0x</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Radio de búsqueda</div>
+      <div class="slider-row">
+        <span class="slider-label">5</span>
+        <input type="range" id="radius-slider" min="5" max="60" step="1" value="30">
+        <span class="slider-label">60</span>
+        <span id="radius-value" class="speed-value">30</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Golpe rápido</div>
+      <div class="slider-row">
+        <span class="slider-label slow">1x</span>
+        <input type="range" id="hitspeed-slider" min="1" max="5" step="0.5" value="1">
+        <span class="slider-label fast">5x</span>
+        <span id="hitspeed-value" class="speed-value">1.0x</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Protección</div>
+      <div class="btn-row" style="margin-top:6px">
+        <button id="btn-prot-off" class="btn btn-bank" style="flex:1">🔓 Off</button>
+        <button id="btn-prot-safe" class="btn btn-start" style="flex:1">🛡️ Seguro</button>
+        <button id="btn-prot-stealth" class="btn btn-bank" style="flex:1">👻 Discreto</button>
+      </div>
+      <div id="prot-status" style="text-align:center;font-size:10px;margin-top:4px;color:#9ca3af">Off</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Rango de combate</div>
+      <div class="slider-row">
+        <span class="slider-label">1</span>
+        <input type="range" id="combat-range-slider" min="1" max="30" step="1" value="10">
+        <span class="slider-label">30</span>
+        <span id="combat-range-value" class="speed-value">10</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Controles</div>
+      <div class="btn-row">
+        <button id="btn-start" class="btn btn-start">▶ Iniciar</button>
+        <button id="btn-stop" class="btn btn-stop" disabled>■ Detener</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button id="btn-bank" class="btn btn-bank">🏦 Banco</button>
+        <button id="btn-telestrike" class="btn btn-start" style="flex:0.5">⚔️ Tele</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <input type="text" id="tp-input" placeholder="col,row" value="37,3" style="flex:1;padding:6px;border-radius:4px;background:#0c0f17;color:#e2e6ed;border:1px solid #38445a;font-size:12px;text-align:center">
+        <button id="btn-tp" class="btn btn-bank" style="flex:0.5">📌 TP</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <select id="realm-select" style="flex:1;padding:6px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:12px">
+          <option value="wild">🌲 Wild</option>
+          <option value="pond">🎣 Pond</option>
+          <option value="eldergrove">🌿 Eldergrove</option>
+          <option value="frostmere">❄️ Frostmere</option>
+          <option value="beach">🏖️ Beach</option>
+          <option value="arena">⚔️ Arena</option>
+          <option value="ember">🌋 Ember</option>
+        </select>
+        <button id="btn-goto" class="btn btn-bank" style="flex:0.5">🌍 Ir</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button id="btn-gold" class="btn btn-start" style="flex:1">🏅 Comprar oro</button>
+        <button id="btn-stopgold" class="btn btn-stop" style="flex:0.5">⏹</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button id="btn-shovel" class="btn btn-bank" style="flex:1">🪤 Auto-Shovel</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🏪 Comprar del Market (token)</div>
+      <div class="btn-row" style="gap:4px">
+        <select id="mp-item-select" style="flex:1;padding:5px;border-radius:4px;background:#1a1f2e;color:#e2e6ed;border:1px solid #252a36;font-size:10px">
+          <option value="">— Item —</option>
+          <option value="stone">🪨 Stone</option>
+          <option value="wood">🪵 Wood</option>
+          <option value="coal">🔥 Coal</option>
+          <option value="metal">⚙️ Metal</option>
+          <option value="molten_rock">🌋 Molten Rock</option>
+          <option value="brute_horn">🦏 Brute Horn</option>
+          <option value="cooked_fish_meat">🐟 Cooked Fish</option>
+          <option value="wild_sword">⚔️ Wild Sword</option>
+          <option value="wild_sword_l2">⚔️ Wild Sword L2</option>
+          <option value="potion_health">❤️ Health Pot</option>
+          <option value="potion_shield">🛡️ Shield Pot</option>
+        </select>
+        <input id="mp-item-custom" type="text" placeholder="Otro..." style="flex:0.6;padding:5px;border-radius:4px;background:#0c0f17;color:#e2e6ed;border:1px solid #38445a">
+      </div>
+      <div class="btn-row" style="margin-top:4px;gap:4px">
+        <input id="mp-max-price" type="number" placeholder="Precio máx" style="flex:1;padding:5px;border-radius:4px;background:#0c0f17;color:#e2e6ed;border:1px solid #38445a">
+        <input id="mp-min-qty" type="number" placeholder="Cant. mín" value="1" style="width:55px;padding:5px;border-radius:4px;background:#0c0f17;color:#e2e6ed;border:1px solid #38445a">
+        <button id="btn-mp-buy" class="btn btn-start" style="flex:0.5">🛒</button>
+        <button id="btn-mp-stop" class="btn btn-stop" style="flex:0.3">⏹</button>
+      </div>
+    </div>
+
+    <div class="section stats-section">
+      <div class="section-title">Estadísticas</div>
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-icon">⛏️</span>
+          <span class="stat-value" id="stat-mined">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">🪓</span>
+          <span class="stat-value" id="stat-chopped">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">🎣</span>
+          <span class="stat-value" id="stat-fished">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">⏱️</span>
+          <span class="stat-value" id="stat-time">00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="captcha-section" class="section" style="display:none">
+      <div class="section-title">📝 Captcha detectado</div>
+      <div style="display:flex;gap:6px">
+        <input id="captcha-input" type="text" style="flex:1;padding:6px;border-radius:4px;background:#0c0f17;color:#e2e6ed;border:1px solid #38445a;font-size:18px;letter-spacing:4px;text-align:center;text-transform:uppercase">
+        <button id="btn-captcha" class="btn btn-start" style="flex:0.4">Enviar</button>
+      </div>
+    </div>
+
+    <div id="log-section" class="section log-section">
+      <div class="section-title">Log</div>
+      <div id="log-container" class="log-container">
+        <div class="log-empty">Esperando acciones...</div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
